@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Дни рождения</title>
+
+<style>
+:root {
+    --bg: #090512;
+    --bg2: #11081d;
+    --card: #171022;
+    --card2: #1d1430;
+
+    --purple: #8b5cf6;
+    --purple-light: #a78bfa;
+    --violet: #7c3aed;
+    --pink: #d946ef;
+
+    --text: #faf7ff;
+    --muted: #9d91b0;
+
+    --border: rgba(167, 139, 250, .15);
+    --border-hover: rgba(167, 139, 250, .3);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            circle at 5% 0%,
+            rgba(139, 92, 246, .22),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 95% 5%,
+            rgba(217, 70, 239, .14),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(124, 58, 237, .14),
+            transparent 35%
+        ),
+        linear-gradient(
+            180deg,
+            var(--bg),
+            var(--bg2)
+        );
+
+    background-attachment: fixed;
+}
+
+.container {
+    width: min(1100px, calc(100% - 30px));
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 55px 0 30px;
+}
+
+.logo {
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 21px;
+
+    font-size: 32px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6d28d9,
+            #8b5cf6,
+            #d946ef
+        );
+
+    box-shadow:
+        0 15px 45px rgba(139, 92, 246, .35);
+}
+
+header h1 {
+    margin: 0;
+
+    font-size: clamp(38px, 6vw, 56px);
+
+    line-height: 1.05;
+
+    font-weight: 800;
+
+    letter-spacing: -2px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #c4b5fd,
+            #e879f9
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+header p {
+    margin: 14px auto 0;
+
+    color: var(--muted);
+
+    font-size: 15px;
+}
+
+/* CARDS */
+
+.form-card,
+.section-card,
+.month {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(139, 92, 246, .08),
+            rgba(255, 255, 255, .015)
+        ),
+        var(--card);
+
+    border: 1px solid var(--border);
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, .28);
+}
+
+/* FORM */
+
+.form-card {
+    padding: 20px;
+    border-radius: 22px;
+}
+
+.form-title {
+    margin: 0 0 15px;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+#birthday-form {
+    display: grid;
+
+    grid-template-columns:
+        1.5fr
+        .65fr
+        1fr
+        .7fr
+        auto
+        auto;
+
+    gap: 10px;
+}
+
+/* INPUTS */
+
+input,
+select {
+    width: 100%;
+    height: 46px;
+
+    padding: 0 14px;
+
+    border:
+        1px solid
+        rgba(167, 139, 250, .15);
+
+    border-radius: 12px;
+
+    outline: none;
+
+    background:
+        rgba(8, 5, 17, .65);
+
+    color: var(--text);
+
+    font-size: 14px;
+
+    transition: .2s ease;
+}
+
+input::placeholder {
+    color: #756b87;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--purple-light);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(139, 92, 246, .12);
+}
+
+/* BUTTONS */
+
+button {
+    height: 46px;
+
+    padding: 0 18px;
+
+    border: 0;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-weight: 700;
+
+    color: white;
+
+    transition: .2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+#birthday-form button[type="submit"] {
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #a855f7,
+            #d946ef
+        );
+
+    box-shadow:
+        0 8px 25px
+        rgba(139, 92, 246, .28);
+}
+
+#reset {
+    background:
+        rgba(255, 255, 255, .055);
+
+    color: #c8c0d8;
+
+    border:
+        1px solid
+        rgba(167, 139, 250, .14);
+}
+
+#reset:hover {
+    background:
+        rgba(167, 139, 250, .12);
+
+    color: white;
+}
+
+/* SECTIONS */
+
+.section {
+    margin-top: 28px;
+}
+
+.section-card {
+    padding: 22px;
+    border-radius: 20px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 0 0 15px;
+
+    font-size: 20px;
+}
+
+.section-icon {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background:
+        rgba(139, 92, 246, .14);
+}
+
+/* SOON */
+
+.soon-item {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 15px 17px;
+
+    border-radius: 14px;
+
+    background:
+        rgba(139, 92, 246, .07);
+
+    border:
+        1px solid
+        rgba(167, 139, 250, .1);
+}
+
+.soon-left {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.soon-name {
+    font-weight: 700;
+}
+
+.soon-date {
+    color: var(--muted);
+}
+
+.soon-days {
+    color: #c4b5fd;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.empty {
+    padding: 15px;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+/* DOWNLOAD */
+
+.actions {
+    display: flex;
+    justify-content: center;
+
+    margin: 14px 0 0;
+}
+
+#download {
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #7c3aed
+        );
+}
+
+/* MONTHS */
+
+#months {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 16px;
+
+    margin-top: 28px;
+
+    padding-bottom: 30px;
+}
+
+.month {
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    transition: .25s ease;
+}
+
+.month:hover {
+    transform: translateY(-4px);
+
+    border-color:
+        var(--border-hover);
+}
+
+.month-title {
+    padding: 15px 17px;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    color: #ddd6fe;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(139, 92, 246, .13),
+            rgba(232, 121, 249, .045)
+        );
+
+    border-bottom:
+        1px solid
+        rgba(167, 139, 250, .1);
+}
+
+.month-list {
+    list-style: none;
+
+    margin: 0;
+    padding: 6px;
+}
+
+/* PERSON */
+
+.person {
+    display: grid;
+
+    grid-template-columns:
+        42px 1fr;
+
+    column-gap: 10px;
+
+    align-items: center;
+
+    padding: 10px;
+
+    border-radius: 12px;
+
+    transition: .2s ease;
+}
+
+.person:hover {
+    background:
+        rgba(139, 92, 246, .085);
+}
+
+.person-day {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    font-weight: 800;
+
+    color: #ddd6fe;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(139, 92, 246, .2),
+            rgba(99, 102, 241, .12)
+        );
+}
+
+.person-content {
+    min-width: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+}
+
+.person-name {
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    font-weight: 600;
+}
+
+.person-age {
+    grid-column: 2;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+/* DELETE */
+
+.delete-person {
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 28px;
+
+    padding: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    color: #d8b4fe;
+
+    background:
+        rgba(232, 121, 249, .07);
+
+    border:
+        1px solid
+        rgba(232, 121, 249, .12);
+
+    font-size: 19px;
+
+    opacity: 0;
+
+    transform: scale(.8);
+}
+
+.person:hover .delete-person {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.delete-person:hover {
+    color: white;
+
+    background:
+        rgba(239, 68, 68, .8);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 15px 0 45px;
+
+    text-align: center;
+
+    color: #a78bfa;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: .3px;
+}
+
+/* MOBILE */
+
+@media(max-width: 1000px) {
+    #birthday-form {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 800px) {
+    #months {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    #birthday-form {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 560px) {
+    .container {
+        width:
+            calc(100% - 20px);
+    }
+
+    header {
+        padding:
+            35px 0 25px;
+    }
+
+    #birthday-form {
+        grid-template-columns: 1fr;
+    }
+
+    #months {
+        grid-template-columns: 1fr;
+    }
+
+    .soon-item {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .delete-person {
+        opacity: .7;
+        transform: scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+    <div class="logo">
+        🎂
+    </div>
+
+    <h1>
+        Дни рождения
+    </h1>
+
+    <p>
+        Все важные даты в одном красивом месте
+    </p>
+
+</header>
+
+
+<section class="form-card">
+
+    <h2 class="form-title">
+        Добавить участника
+    </h2>
+
+    <form id="birthday-form">
+
+        <input
+            id="name"
+            type="text"
+            placeholder="Имя участника"
+            autocomplete="off"
+            required
+        >
+
+        <input
+            id="day"
+            type="number"
+            min="1"
+            max="31"
+            placeholder="День"
+            required
+        >
+
+        <select id="month"></select>
+
+        <input
+            id="age"
+            type="number"
+            min="0"
+            placeholder="Возраст"
+        >
+
+        <button type="submit">
+            Добавить
+        </button>
+
+        <button
+            type="button"
+            id="reset"
+        >
+            Сбросить
+        </button>
+
+    </form>
+
+</section>
+
+
+<section class="section">
+
+    <div class="section-card">
+
+        <h2 class="section-title">
+
+            <span class="section-icon">
+                🎉
+            </span>
+
+            Скоро
+
+        </h2>
+
+        <div id="soon-list">
+
+            <div class="empty">
+                Загрузка...
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<div class="actions">
+
+    <button id="download">
+        ↓ Скачать birthdays.json
+    </button>
+
+    <div
+        id="sync-status"
+        style="
+            width: 100%;
+            text-align: center;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 12px;
+        "
+    >
+        Общий список
+    </div>
+
+</div>
+
+
+<main id="months">
+
+    <div class="empty">
+        Загрузка дней рождения...
+    </div>
+
+</main>
+
+
+<footer>
+    Created by quelby
+</footer>
+
+</div>
+
+
+<script>
+
+/* =========================================
+   НАСТРОЙКИ
+========================================= */
+
+const MONTHS = [
+    "Январь",
+    "Февраль",
+    "Март",
+    "Апрель",
+    "Май",
+    "Июнь",
+    "Июль",
+    "Август",
+    "Сентябрь",
+    "Октябрь",
+    "Ноябрь",
+    "Декабрь"
+];
+
+// URL твоего Cloudflare Worker.
+// После создания Worker замени это значение на его адрес.
+const API_URL = "https://YOUR-WORKER.workers.dev";
+
+let birthdays = [];
+
+// Последовательная очередь сохранений.
+// Она не даёт двум быстрым изменениям из одного браузера перезаписать
+// друг друга в неправильном порядке.
+let saveQueue = Promise.resolve();
+
+
+/* =========================================
+   ЗАПУСК
+========================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async () => {
+
+        createMonthSelect();
+
+        await loadBirthdays();
+
+        render();
+
+        document
+            .getElementById("birthday-form")
+            .addEventListener(
+                "submit",
+                addBirthday
+            );
+
+        document
+            .getElementById("reset")
+            .addEventListener(
+                "click",
+                clearForm
+            );
+
+        document
+            .getElementById("download")
+            .addEventListener(
+                "click",
+                downloadJSON
+            );
+    }
+);
+
+
+/* =========================================
+   ЗАГРУЗКА
+========================================= */
+
+async function loadBirthdays() {
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/birthdays`,
+            {
+                cache: "no-store"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                `API вернул HTTP ${response.status}`
+            );
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error(
+                "Сервер вернул не массив дней рождения"
+            );
+        }
+
+        birthdays = normalizeData(data);
+        setSyncStatus("Общий список ✓");
+
+        return;
+
+    } catch (error) {
+
+        console.warn(
+            "Не удалось загрузить общий список. Использую резервный birthdays.json.",
+            error
+        );
+    }
+
+
+    // Резервный режим:
+    // если Worker временно недоступен, сайт всё равно может показать
+    // последнюю версию статического JSON из репозитория.
+    try {
+
+        const response = await fetch(
+            "data/birthdays.json",
+            {
+                cache: "no-store"
+            }
+        );
+
+        if (response.ok) {
+
+            const data =
+                await response.json();
+
+            if (Array.isArray(data)) {
+                birthdays = normalizeData(data);
+                return;
+            }
+        }
+
+    } catch (error) {
+
+        console.warn(
+            "Не удалось загрузить резервный birthdays.json",
+            error
+        );
+    }
+
+
+    birthdays = [];
+}
+
+/* =========================================
+   НОРМАЛИЗАЦИЯ СТАРЫХ ДАННЫХ
+========================================= */
+
+function normalizeData(data) {
+
+    return data
+        .filter(person => {
+
+            return (
+                person &&
+                person.name &&
+                person.day &&
+                person.month
+            );
+
+        })
+        .map(person => {
+
+            const result = {
+
+                name: String(person.name),
+
+                day: Number(person.day),
+
+                month: Number(person.month)
+
+            };
+
+
+            /*
+               Если birthYear уже существует —
+               оставляем его.
+            */
+
+            if (
+                person.birthYear !== undefined &&
+                person.birthYear !== null &&
+                person.birthYear !== ""
+            ) {
+
+                result.birthYear =
+                    Number(person.birthYear);
+
+                return result;
+            }
+
+
+            /*
+               Старый формат с age.
+
+               Здесь очень важно:
+               age означает возраст ЧЕЛОВЕКА
+               НА МОМЕНТ СОЗДАНИЯ ЗАПИСИ.
+
+               Если день рождения в этом году
+               уже прошёл, год рождения:
+
+                   currentYear - age
+
+               Если ещё не прошёл:
+
+                   currentYear - age - 1
+            */
+
+            if (
+                person.age !== undefined &&
+                person.age !== null &&
+                person.age !== ""
+            ) {
+
+                const age =
+                    Number(person.age);
+
+
+                if (
+                    Number.isInteger(age) &&
+                    age >= 0
+                ) {
+
+                    result.birthYear =
+                        calculateBirthYear(
+                            age,
+                            result.day,
+                            result.month
+                        );
+                }
+            }
+
+
+            return result;
+
+        });
+}
+
+
+/* =========================================
+   ПРАВИЛЬНОЕ ОПРЕДЕЛЕНИЕ ГОДА РОЖДЕНИЯ
+
+   Например:
+
+   Сегодня: 14.08.2026
+   ДР:      25.05
+   Возраст: 17
+
+   День рождения уже был.
+
+   Значит:
+
+   2026 - 17 = 2009
+
+
+   Если:
+
+   Сегодня: 14.08.2026
+   ДР:      25.12
+   Возраст: 17
+
+   День рождения ещё впереди.
+
+   Значит:
+
+   2026 - 17 - 1 = 2008
+========================================= */
+
+function calculateBirthYear(
+    age,
+    day,
+    month
+) {
+
+    const today =
+        new Date();
+
+    const currentYear =
+        today.getFullYear();
+
+
+    const birthdayThisYear =
+        new Date(
+            currentYear,
+            Number(month) - 1,
+            Number(day)
+        );
+
+
+    today.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
+    birthdayThisYear.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
+
+    if (
+        birthdayThisYear <= today
+    ) {
+
+        return currentYear - age;
+
+    }
+
+
+    return currentYear - age - 1;
+}
+
+
+/* =========================================
+   МЕСЯЦЫ
+========================================= */
+
+function createMonthSelect() {
+
+    const select =
+        document.getElementById(
+            "month"
+        );
+
+    select.innerHTML = "";
+
+
+    MONTHS.forEach(
+        (month, index) => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+            option.value =
+                index + 1;
+
+            option.textContent =
+                month;
+
+            select.appendChild(
+                option
+            );
+        }
+    );
+}
+
+
+/* =========================================
+   РЕНДЕР
+========================================= */
+
+function render() {
+
+    renderMonths();
+
+    renderSoon();
+}
+
+
+/* =========================================
+   МЕСЯЦЫ
+========================================= */
+
+function renderMonths() {
+
+    const container =
+        document.getElementById(
+            "months"
+        );
+
+    container.innerHTML = "";
+
+
+    MONTHS.forEach(
+        (monthName, index) => {
+
+            const monthNumber =
+                index + 1;
+
+
+            const people =
+                birthdays
+                    .filter(
+                        person =>
+                            Number(person.month)
+                            ===
+                            monthNumber
+                    )
+                    .sort(
+                        compareBirthdays
+                    );
+
+
+            const month =
+                document.createElement(
+                    "article"
+                );
+
+            month.className =
+                "month";
+
+
+            const title =
+                document.createElement(
+                    "div"
+                );
+
+            title.className =
+                "month-title";
+
+            title.textContent =
+                `${monthName} · ${people.length}`;
+
+
+            const list =
+                document.createElement(
+                    "ul"
+                );
+
+            list.className =
+                "month-list";
+
+
+            if (
+                people.length === 0
+            ) {
+
+                const empty =
+                    document.createElement(
+                        "li"
+                    );
+
+                empty.className =
+                    "empty";
+
+                empty.textContent =
+                    "Пока никого нет.";
+
+                list.appendChild(
+                    empty
+                );
+            }
+
+
+            people.forEach(
+                person => {
+
+                    list.appendChild(
+                        createPersonElement(
+                            person
+                        )
+                    );
+
+                }
+            );
+
+
+            month.appendChild(title);
+
+            month.appendChild(list);
+
+            container.appendChild(month);
+        }
+    );
+}
+
+
+/* =========================================
+   ЧЕЛОВЕК
+========================================= */
+
+function createPersonElement(person) {
+
+    const item =
+        document.createElement("li");
+
+    item.className =
+        "person";
+
+
+    const day =
+        document.createElement("div");
+
+    day.className =
+        "person-day";
+
+    day.textContent =
+        String(person.day)
+            .padStart(2, "0");
+
+
+    const content =
+        document.createElement("div");
+
+    content.className =
+        "person-content";
+
+
+    const name =
+        document.createElement("div");
+
+    name.className =
+        "person-name";
+
+    name.textContent =
+        person.name;
+
+
+    const deleteButton =
+        document.createElement("button");
+
+    deleteButton.type =
+        "button";
+
+    deleteButton.className =
+        "delete-person";
+
+    deleteButton.textContent =
+        "×";
+
+    deleteButton.title =
+        "Удалить участника";
+
+
+    deleteButton.addEventListener(
+        "click",
+        event => {
+
+            event.preventDefault();
+
+            event.stopPropagation();
+
+            deleteBirthday(person);
+
+        }
+    );
+
+
+    content.appendChild(name);
+
+    content.appendChild(
+        deleteButton
+    );
+
+
+    item.appendChild(day);
+
+    item.appendChild(content);
+
+
+    /*
+       Возраст всегда рассчитывается
+       заново из birthYear.
+
+       Поэтому он изменится только
+       в день рождения.
+    */
+
+    const age =
+        getCurrentAge(person);
+
+
+    if (age !== null) {
+
+        const ageElement =
+            document.createElement("div");
+
+        ageElement.className =
+            "person-age";
+
+        ageElement.textContent =
+            `${age} ${yearsWord(age)}`;
+
+        item.appendChild(
+            ageElement
+        );
+    }
+
+
+    return item;
+}
+
+
+/* =========================================
+   ТЕКУЩИЙ ВОЗРАСТ
+
+   Это ключевая функция.
+
+   Она НЕ прибавляет возраст просто
+   потому, что дата прошла.
+
+   Она считает реальный возраст
+   по году рождения.
+========================================= */
+
+function getCurrentAge(person) {
+
+    if (
+        person.birthYear === undefined ||
+        person.birthYear === null ||
+        person.birthYear === ""
+    ) {
+
+        return null;
+    }
+
+
+    const today =
+        new Date();
+
+    const currentYear =
+        today.getFullYear();
+
+
+    let age =
+        currentYear -
+        Number(person.birthYear);
+
+
+    const birthdayThisYear =
+        new Date(
+            currentYear,
+            Number(person.month) - 1,
+            Number(person.day)
+        );
+
+
+    birthdayThisYear.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
+
+    today.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
+
+    /*
+       Если день рождения ещё НЕ наступил,
+       текущий возраст на один меньше.
+    */
+
+    if (
+        today < birthdayThisYear
+    ) {
+
+        age--;
+    }
+
+
+    return age;
+}
+
+
+/* =========================================
+   УДАЛЕНИЕ
+========================================= */
+
+async function deleteBirthday(person) {
+
+    const confirmed =
+        confirm(
+            `Удалить ${person.name} из списка?`
+        );
+
+
+    if (!confirmed) {
+        return;
+    }
+
+
+    /*
+       Удаляем конкретную запись.
+
+       Не трогаем остальных.
+    */
+
+    birthdays =
+        birthdays.filter(
+            item => !(
+                String(item.name)
+                ===
+                String(person.name)
+
+                &&
+
+                Number(item.day)
+                ===
+                Number(person.day)
+
+                &&
+
+                Number(item.month)
+                ===
+                Number(person.month)
+
+                &&
+
+                Number(item.birthYear)
+                ===
+                Number(person.birthYear)
+            )
+        );
+
+
+    render();
+
+    try {
+        await saveShared();
+    } catch (error) {
+        alert(
+            "Не удалось сохранить удаление на сервере. " +
+            "Проверь подключение к интернету."
+        );
+        console.error(error);
+    }
+}
+
+
+/* =========================================
+   СКОРО
+
+   Показывается только человек,
+   чей день рождения наступит первым.
+========================================= */
+
+function renderSoon() {
+
+    const container =
+        document.getElementById(
+            "soon-list"
+        );
+
+    container.innerHTML = "";
+
+
+    if (
+        birthdays.length === 0
+    ) {
+
+        container.innerHTML = `
+            <div class="empty">
+                Пока нет дней рождения.
+            </div>
+        `;
+
+        return;
+    }
+
+
+    const today =
+        new Date();
+
+    today.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
+
+    const upcoming =
+        birthdays
+            .map(person => {
+
+                const date =
+                    nextBirthday(
+                        person,
+                        today
+                    );
+
+
+                const days =
+                    Math.round(
+                        (
+                            date.getTime()
+                            -
+                            today.getTime()
+                        )
+                        /
+                        86400000
+                    );
+
+
+                return {
+                    person,
+                    date,
+                    days
+                };
+
+            })
+            .sort(
+                (a, b) => {
+
+                    if (
+                        a.days !==
+                        b.days
+                    ) {
+
+                        return (
+                            a.days -
+                            b.days
+                        );
+                    }
+
+
+                    return compareBirthdays(
+                        a.person,
+                        b.person
+                    );
+                }
+            );
+
+
+    const next =
+        upcoming[0];
+
+
+    const row =
+        document.createElement(
+            "div"
+        );
+
+    row.className =
+        "soon-item";
+
+
+    const left =
+        document.createElement(
+            "div"
+        );
+
+    left.className =
+        "soon-left";
+
+
+    const name =
+        document.createElement(
+            "span"
+        );
+
+    name.className =
+        "soon-name";
+
+    name.textContent =
+        next.person.name;
+
+
+    const date =
+        document.createElement(
+            "span"
+        );
+
+    date.className =
+        "soon-date";
+
+    date.textContent =
+        `· ${formatDate(
+            next.person
+        )}`;
+
+
+    left.appendChild(name);
+
+    left.appendChild(date);
+
+
+    const days =
+        document.createElement(
+            "span"
+        );
+
+    days.className =
+        "soon-days";
+
+    days.textContent =
+        formatDays(
+            next.days
+        );
+
+
+    row.appendChild(left);
+
+    row.appendChild(days);
+
+
+    container.appendChild(row);
+}
+
+
+/* =========================================
+   БЛИЖАЙШИЙ ДЕНЬ РОЖДЕНИЯ
+========================================= */
+
+function nextBirthday(
+    person,
+    today
+) {
+
+    const year =
+        today.getFullYear();
+
+
+    let date =
+        new Date(
+            year,
+            Number(person.month) - 1,
+            Number(person.day)
+        );
+
+
+    date.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
+
+    if (
+        date < today
+    ) {
+
+        date =
+            new Date(
+                year + 1,
+                Number(person.month) - 1,
+                Number(person.day)
+            );
+
+        date.setHours(
+            0,
+            0,
+            0,
+            0
+        );
+    }
+
+
+    return date;
+}
+
+
+/* =========================================
+   ДОБАВЛЕНИЕ
+
+   ВАЖНО:
+
+   Если сейчас человеку 17,
+   мы сначала определяем его
+   настоящий birthYear.
+
+   После этого возраст больше
+   не хранится как постоянное число.
+========================================= */
+
+async function addBirthday(event) {
+
+    event.preventDefault();
+
+
+    const name =
+        document
+            .getElementById("name")
+            .value
+            .trim();
+
+
+    const day =
+        Number(
+            document
+                .getElementById("day")
+                .value
+        );
+
+
+    const month =
+        Number(
+            document
+                .getElementById("month")
+                .value
+        );
+
+
+    const ageValue =
+        document
+            .getElementById("age")
+            .value;
+
+
+    if (!name) {
+
+        alert(
+            "Введите имя."
+        );
+
+        return;
+    }
+
+
+    const maxDay =
+        new Date(
+            2024,
+            month,
+            0
+        ).getDate();
+
+
+    if (
+        !Number.isInteger(day) ||
+        day < 1 ||
+        day > maxDay
+    ) {
+
+        alert(
+            "Введите правильный день."
+        );
+
+        return;
+    }
+
+
+    const birthday = {
+
+        name,
+        day,
+        month
+    };
+
+
+    /*
+       Возраст вводится именно
+       текущий.
+
+       Например:
+
+       сегодня 14.08.2026
+       ДР 25.05
+       возраст 17
+
+       birthYear = 2009
+
+       сайт сразу покажет 17.
+    */
+
+    if (
+        ageValue !== ""
+    ) {
+
+        const age =
+            Number(ageValue);
+
+
+        if (
+            !Number.isInteger(age) ||
+            age < 0
+        ) {
+
+            alert(
+                "Введите правильный возраст."
+            );
+
+            return;
+        }
+
+
+        birthday.birthYear =
+            calculateBirthYear(
+                age,
+                day,
+                month
+            );
+    }
+
+
+    birthdays.push(
+        birthday
+    );
+
+
+    birthdays.sort(
+        compareBirthdays
+    );
+
+
+    render();
+
+    clearForm();
+
+    try {
+        await saveShared();
+    } catch (error) {
+        alert(
+            "Не удалось сохранить изменение на сервере. " +
+            "Проверь подключение к интернету."
+        );
+        console.error(error);
+    }
+
+
+    /*
+       После добавления
+       сразу прокручиваем к списку.
+    */
+
+    window.location.hash =
+        "list";
+}
+
+
+/* =========================================
+   СБРОС ФОРМЫ
+
+   ВАЖНО:
+
+   НИ ОДНА запись не удаляется.
+
+   Очищаются только поля:
+   имя
+   день
+   месяц
+   возраст
+========================================= */
+
+function clearForm() {
+
+    document
+        .getElementById("name")
+        .value = "";
+
+
+    document
+        .getElementById("day")
+        .value = "";
+
+
+    document
+        .getElementById("month")
+        .value = "1";
+
+
+    document
+        .getElementById("age")
+        .value = "";
+
+
+    document
+        .getElementById("name")
+        .focus();
+}
+
+
+function setSyncStatus(message) {
+
+    const element =
+        document.getElementById("sync-status");
+
+    if (element) {
+        element.textContent = message;
+    }
+}
+
+
+/* =========================================
+   СОХРАНЕНИЕ
+========================================= */
+
+async function saveShared() {
+
+    setSyncStatus("Сохранение...");
+
+    const dataToSave = normalizeData(birthdays);
+
+    // Сохраняем запросы последовательно.
+    // Если пользователь быстро сделал несколько изменений,
+    // они отправятся в том же порядке.
+    saveQueue = saveQueue.then(async () => {
+
+        const response = await fetch(
+            `${API_URL}/birthdays`,
+            {
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(
+                    dataToSave,
+                    null,
+                    2
+                )
+            }
+        );
+
+        if (!response.ok) {
+
+            let message =
+                `API вернул HTTP ${response.status}`;
+
+            try {
+                const errorData =
+                    await response.json();
+
+                if (errorData.error) {
+                    message =
+                        errorData.error;
+                }
+            } catch (_) {}
+
+            throw new Error(message);
+        }
+
+        birthdays = dataToSave;
+        setSyncStatus("Сохранено для всех ✓");
+    });
+
+    return saveQueue;
+}
+
+/* =========================================
+   СКАЧИВАНИЕ JSON
+========================================= */
+
+function downloadJSON() {
+
+    const json =
+        JSON.stringify(
+            birthdays,
+            null,
+            2
+        );
+
+
+    const blob =
+        new Blob(
+            [json],
+            {
+                type:
+                    "application/json"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(
+            blob
+        );
+
+
+    const link =
+        document.createElement(
+            "a"
+        );
+
+
+    link.href =
+        url;
+
+    link.download =
+        "birthdays.json";
+
+
+    document.body.appendChild(
+        link
+    );
+
+
+    link.click();
+
+
+    link.remove();
+
+
+    URL.revokeObjectURL(
+        url
+    );
+}
+
+
+/* =========================================
+   СОРТИРОВКА
+========================================= */
+
+function compareBirthdays(a, b) {
+
+    const monthA =
+        Number(a.month);
+
+    const monthB =
+        Number(b.month);
+
+
+    if (
+        monthA !== monthB
+    ) {
+
+        return (
+            monthA -
+            monthB
+        );
+    }
+
+
+    const dayA =
+        Number(a.day);
+
+    const dayB =
+        Number(b.day);
+
+
+    if (
+        dayA !== dayB
+    ) {
+
+        return (
+            dayA -
+            dayB
+        );
+    }
+
+
+    return String(a.name)
+        .localeCompare(
+            String(b.name),
+            "ru"
+        );
+}
+
+
+/* =========================================
+   ДАТА
+========================================= */
+
+function formatDate(person) {
+
+    return (
+        String(person.day)
+            .padStart(2, "0")
+
+        +
+
+        "."
+
+        +
+
+        String(person.month)
+            .padStart(2, "0")
+    );
+}
+
+
+/* =========================================
+   ДНИ
+========================================= */
+
+function formatDays(days) {
+
+    if (days === 0) {
+        return "сегодня 🎉";
+    }
+
+    if (days === 1) {
+        return "завтра";
+    }
+
+    return (
+        `через ${days} ${daysWord(days)}`
+    );
+}
+
+
+function daysWord(number) {
+
+    const n =
+        Math.abs(number) % 100;
+
+    const last =
+        n % 10;
+
+
+    if (
+        n >= 11 &&
+        n <= 19
+    ) {
+
+        return "дней";
+    }
+
+
+    if (last === 1) {
+        return "день";
+    }
+
+
+    if (
+        last >= 2 &&
+        last <= 4
+    ) {
+
+        return "дня";
+    }
+
+
+    return "дней";
+}
+
+
+/* =========================================
+   ГОД / ГОДА / ЛЕТ
+========================================= */
+
+function yearsWord(number) {
+
+    const n =
+        Math.abs(number) % 100;
+
+    const last =
+        n % 10;
+
+
+    if (
+        n >= 11 &&
+        n <= 19
+    ) {
+
+        return "лет";
+    }
+
+
+    if (last === 1) {
+        return "год";
+    }
+
+
+    if (
+        last >= 2 &&
+        last <= 4
+    ) {
+
+        return "года";
+    }
+
+
+    return "лет";
+}
+
+</script>
+
+</body>
+</html>
